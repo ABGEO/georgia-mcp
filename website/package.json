@@ -16,19 +16,19 @@
     "og": "astro build && node --experimental-strip-types scripts/og.ts"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.6",
-    "@lucide/astro": "1.84.0",
+    "@astrojs/sitemap": "3.7.7",
+    "@lucide/astro": "1.88.0",
     "ajv": "8.20.0",
-    "astro": "7.4.13"
+    "astro": "7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
     "@modelcontextprotocol/sdk": "1.32.2",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@types/node": "26.6.11",
-    "node-html-parser": "9.0.7",
-    "oxlint": "1.95.0",
+    "node-html-parser": "9.0.14",
+    "oxlint": "1.96.0",
     "typescript": "6.0.3",
     "vitest": "5.1.2",
     "yaml": "2.9.1"
