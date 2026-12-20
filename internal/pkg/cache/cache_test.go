@@ -73,7 +73,6 @@ func TestGetLoadsAKeyOneTime(t *testing.T) {
 
 		var loads atomic.Int32
 
-		//nolint:unparam // Get takes a load that can fail. This one never does.
 		load := func(context.Context) (string, error) {
 			loads.Add(1)
 			<-release

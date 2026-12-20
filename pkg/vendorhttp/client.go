@@ -83,7 +83,8 @@ func New(sentinel error, opts ...Option) *Client {
 type Request struct {
 	// Method is GET when it is empty.
 	Method string
-	// Path holds the segments after the base address.
+	// Path holds the segments after the base address. The vendor client escapes a
+	// segment that holds a value. Do keeps each segment as it is.
 	Path  []string
 	Query url.Values
 	// RawQuery follows Query as it is, with no encoding, for a vendor that refuses an
@@ -121,6 +122,7 @@ func (r *Response) ErrorBody() string {
 
 // Do sends the request and returns the answer of any status.
 func (c *Client) Do(ctx context.Context, req Request) (*Response, error) {
+	//nolint:gosec // The vendor client escapes a segment that holds a value.
 	endpoint, err := url.JoinPath(c.baseURL, req.Path...)
 	if err != nil {
 		return nil, fmt.Errorf("building the address: %w", err)
